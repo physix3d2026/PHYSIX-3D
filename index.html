@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHYSIX 3D | Physics Learning Lab</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- HOME SCREEN -->
+    <section id="homeScreen" class="screen active">
+
+        <nav class="topbar">
+            <div class="brand">PHYSIX <span>3D</span></div>
+            <div class="status">● INTERACTIVE PHYSICS LAB</div>
+        </nav>
+
+        <div class="hero">
+            <div class="hero-tag">WELCOME TO THE FUTURE OF LEARNING</div>
+
+            <h1>
+                Explore Physics.<br>
+                <span>Experience Science.</span>
+            </h1>
+
+            <p>
+                Understand physics through interactive simulations,
+                experiments and real-time calculations.
+            </p>
+
+            <button class="primary-btn" onclick="showChapters()">
+                EXPLORE SIMULATIONS →
+            </button>
+        </div>
+
+        <div class="home-stats">
+            <div class="stat-card">
+                <span class="stat-icon">⚛</span>
+                <h2>05</h2>
+                <p>Physics Chapters</p>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-icon">◈</span>
+                <h2>12+</h2>
+                <p>Interactive Topics</p>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-icon">∞</span>
+                <h2>LIVE</h2>
+                <p>Learning Experience</p>
+            </div>
+        </div>
+
+        <!-- OUR TEAM SECTION -->
+        <div class="team-section">
+
+            <div class="hero-tag">THE MINDS BEHIND PHYSIX 3D</div>
+
+            <h2>Meet Our <span>Team</span></h2>
+
+            <p class="team-description">
+                Five minds. One vision. Making physics interactive.
+            </p>
+
+            <div class="team-grid">
+
+                <div class="team-card team-leader">
+                    <div class="team-avatar">AK</div>
+                    <h3>Abhishek Kumar</h3>
+                    <p>Project Lead</p>
+                    <span class="team-badge">TEAM LEADER</span>
+                </div>
+
+                <div class="team-card">
+                    <div class="team-avatar">RV</div>
+                    <h3>Raunak Verma</h3>
+                    <p>Team Member</p>
+                </div>
+
+                <div class="team-card">
+                    <div class="team-avatar">NK</div>
+                    <h3>Nitin Kumar</h3>
+                    <p>Team Member</p>
+                </div>
+
+                <div class="team-card">
+                    <div class="team-avatar">SG</div>
+                    <h3>Samar Gupta</h3>
+                    <p>Team Member</p>
+                </div>
+
+                <div class="team-card">
+                    <div class="team-avatar">R</div>
+                    <h3>Rajveer</h3>
+                    <p>Team Member</p>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="home-bottom">
+            <span>DESIGNED FOR CURIOUS MINDS</span>
+            <span>PHYSIX 3D © 2026</span>
+        </div>
+
+    </section>
+
+
+    <!-- CHAPTER SCREEN -->
+    <section id="chapterScreen" class="screen">
+
+        <nav class="topbar">
+            <div class="brand">PHYSIX <span>3D</span></div>
+            <button class="small-btn" onclick="showHome()">⌂ HOME</button>
+        </nav>
+
+        <div class="page-heading">
+            <div class="hero-tag">LEARNING LIBRARY</div>
+            <h1>Explore <span>Chapters</span></h1>
+            <p>Select a chapter to discover its interactive simulations.</p>
+        </div>
+
+        <div id="chapterGrid" class="chapter-grid"></div>
+
+    </section>
+
+
+    <!-- TOPIC SCREEN -->
+    <section id="topicScreen" class="screen">
+
+        <nav class="topbar">
+            <div class="brand">PHYSIX <span>3D</span></div>
+            <button class="small-btn" onclick="showChapters()">← CHAPTERS</button>
+        </nav>
+
+        <div class="page-heading">
+            <div class="hero-tag">CHAPTER CONTENT</div>
+            <h1 id="topicHeading">Choose a <span>Topic</span></h1>
+            <p id="topicDescription">Select a topic to start learning.</p>
+        </div>
+
+        <div id="topicGrid" class="topic-grid"></div>
+
+    </section>
+
+
+    <!-- SIMULATION SCREEN -->
+    <section id="simulationScreen" class="screen">
+
+        <nav class="topbar">
+            <div class="brand">PHYSIX <span>3D</span></div>
+            <button class="small-btn" onclick="backToTopics()">← BACK TO TOPICS</button>
+        </nav>
+
+        <div class="simulation-heading">
+
+            <div>
+                <div class="hero-tag">INTERACTIVE EXPERIMENT</div>
+                <h1 id="simulationTitle">Simulation</h1>
+                <p id="simulationDescription"></p>
+            </div>
+
+            <div class="live-indicator">● LIVE SIMULATION</div>
+
+        </div>
+
+        <div class="simulation-layout">
+
+            <div class="visual-panel">
+
+                <div class="panel-title">
+                    <span>VISUAL LAB</span>
+                    <span class="live-indicator">● ACTIVE</span>
+                </div>
+
+                <canvas id="simulationCanvas" width="850" height="390"></canvas>
+
+                <p class="canvas-caption" id="canvasCaption">
+                    Interactive physics visualization
+                </p>
+
+            </div>
+
+
+            <div class="control-panel">
+
+                <div class="panel-title">EXPERIMENT CONTROLS</div>
+
+                <div id="controlArea"></div>
+
+                <button class="primary-btn calculate-btn" onclick="runSimulation()">
+                    RUN EXPERIMENT →
+                </button>
+
+                <button class="reset-btn" onclick="resetSimulation()">
+                    ↻ RESET VALUES
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="result-panel">
+
+            <div class="panel-title">LIVE RESULTS</div>
+
+            <div id="resultArea">
+                <p>Change the values and run the experiment to see results.</p>
+            </div>
+
+        </div>
+
+
+        <div class="concept-panel">
+
+            <div class="panel-title">THE PHYSICS BEHIND IT</div>
+
+            <p id="conceptText"></p>
+
+            <div class="formula-box" id="formulaText"></div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <span>PHYSIX 3D</span>
+        <span>LEARN • EXPERIMENT • DISCOVER</span>
+    </footer>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
